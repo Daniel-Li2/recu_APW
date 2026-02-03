@@ -1,0 +1,234 @@
+/* --- Configuración General y Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    height: 100vh;
+    overflow: hidden; /* Evitar scroll innecesario salvo responsive */
+}
+
+/* --- Maquetación Principal (Flexbox)  --- */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Contenedor Superior (Ocupa el 70% de altura para dejar 30% al pie) */
+.upper-wrapper {
+    display: flex;
+    flex-direction: row;
+    height: 70%; /* Cálculo basado en que A es el 30% [cite: 33] */
+}
+
+/* --- Módulo B: Barra Lateral [cite: 27] --- */
+#modulo-b {
+    background-color: #f0f4f8;
+    width: 20%; /* Ancho especificado */
+    border-bottom: 5px solid blue; /* Borde inferior azul [cite: 45] */
+    padding: 2%; /* Espaciado interior 2% [cite: 45] */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#modulo-b .site-title {
+    font-size: 1.8rem;
+    color: #2c3e50;
+}
+
+#modulo-b .main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Gap solicitado [cite: 45] */
+    align-items: flex-end; /* Alineación flex-end de los enlaces [cite: 45] */
+}
+
+#modulo-b .main-nav a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Columna Derecha (Resto del ancho) */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Ocupa el resto del ancho */
+}
+
+/* --- Módulo D: Contenido Principal --- */
+#modulo-d {
+    background-color: #e2e6ea;
+    flex-grow: 1; /* Ocupa el espacio sobrante (30% aprox) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Botón Módulo D Interacción [cite: 54] */
+.bitacora-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.1s; /* Transición muy corta */
+}
+
+.bitacora-btn:active {
+    transform: translateY(2px); /* Hundimiento vertical [cite: 54] */
+    animation: blink-color 0.1s infinite; /* Parpadeo rápido */
+}
+
+@keyframes blink-color {
+    0% { background-color: #28a745; }
+    50% { background-color: #1e7e34; }
+    100% { background-color: #28a745; }
+}
+
+/* --- Módulo C: Panel de Estado (Altura 40%) [cite: 32] --- */
+#modulo-c {
+    background-color: #dde1e4;
+    height: 40%; /* Altura especificada */
+    
+    display: flex; /* Flexbox para distribución */
+    justify-content: space-around; /* Espaciado regular [cite: 48] */
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* Tarjetas de Estado [cite: 19, 46] */
+.card {
+    background-color: #ffffff;
+    color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 30%;
+    text-align: center;
+    transition: all 0.4s ease; /* Efecto suave [cite: 48] */
+    cursor: default;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card .percentage {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Interacción Tarjetas: Hover [cite: 47] */
+.card:hover {
+    transform: scale(1.1); /* Hacerse más grande */
+    background-color: #333; /* Inversión fondo */
+    color: #ffffff; /* Inversión texto */
+}
+
+/* --- Módulo A: Pie de Página (Altura 30%) [cite: 33] --- */
+#modulo-a {
+    background-color: #343a40;
+    color: white;
+    height: 30%; /* Altura especificada */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.legal-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.legal-nav a {
+    color: #ced4da;
+    text-decoration: none;
+}
+
+/* --- Módulo E: Botón Flotante [cite: 39] --- */
+.alerta-btn {
+    position: fixed; /* Fuera del flujo normal */
+    top: 20px;
+    left: 20px;
+    z-index: 1000; /* Siempre visible */
+    
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Forma redondeada [cite: 51] */
+    background-color: #dc3545;
+    color: white;
+    border: 2px solid white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease; /* Transición suave */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Interacción Módulo E: Rotación y Expansión [cite: 50] */
+.alerta-btn:hover {
+    transform: scale(1.1) rotate(360deg); /* Expandir y rotar */
+}
+
+/* --- Responsive Media Query [cite: 55] --- */
+@media (max-width: 600px) {
+    body {
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .main-container {
+        height: auto;
+    }
+
+    .upper-wrapper {
+        flex-direction: column; /* Cambiar dirección flex */
+        height: auto;
+    }
+
+    #modulo-b {
+        width: 100%;
+        border-bottom: 2px solid blue;
+        align-items: center;
+    }
+    
+    #modulo-b .main-nav {
+        align-items: center;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .right-column {
+        width: 100%;
+    }
+
+    #modulo-c {
+        flex-wrap: wrap; /* Permitir que las columnas pasen a la siguiente [cite: 48] */
+        height: auto;
+    }
+
+    .card {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    #modulo-a {
+        height: auto;
+        padding: 20px;
+    }
+}
